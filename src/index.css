@@ -1,0 +1,274 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-serif: "Instrument Serif", Georgia, serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #0e0d0c;
+    color: #f5f0eb;
+    overflow-x: clip;
+  }
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+}
+
+.font-serif-display {
+  font-family: var(--font-serif);
+}
+
+/* Lightweight subtle tactile grain (pure CSS gradient dots, zero SVG filter lag) */
+.film-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.25) 0.5px, transparent 0.5px);
+  background-size: 6px 6px;
+}
+
+/* Subtle architectural grid background for Hero */
+.hero-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 42%, #000 35%, transparent 100%);
+}
+
+/* 3D Door Perspective & Hinge Animations */
+.door-stage {
+  perspective: 1400px;
+}
+
+.door-leaf {
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  transition:
+    transform 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.door-card:hover .door-leaf {
+  transform: rotateY(-20deg);
+}
+
+.door-card.is-opening .door-leaf {
+  transform: rotateY(-114deg);
+  transition: transform 0.65s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.door-interior-glow {
+  transition: opacity 0.45s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Hanging lamp cord sway */
+@keyframes lampSway {
+  0%,
+  100% {
+    transform: rotate(-1.4deg);
+  }
+  50% {
+    transform: rotate(1.4deg);
+  }
+}
+
+.lamp-cord-sway {
+  transform-origin: top center;
+  animation: lampSway 6s ease-in-out infinite;
+}
+
+.lamp-cord-pulled {
+  animation: lampPull 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes lampPull {
+  0% {
+    transform: translateY(0) scaleY(1);
+  }
+  40% {
+    transform: translateY(10px) scaleY(1.04);
+  }
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+/* Hero staggered entrances & kinetic animations */
+@keyframes heroFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(7px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.animate-hero-up {
+  opacity: 0;
+  animation: heroFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes phraseIn {
+  0% {
+    opacity: 0;
+    transform: translateY(34px) scale(0.985);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.animate-phrase-in {
+  animation: phraseIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes progressSweep {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-progress-sweep {
+  transform-origin: left center;
+  animation: progressSweep 2.8s linear forwards;
+}
+
+@keyframes portraitFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-portrait-float {
+  animation: portraitFloat 7s ease-in-out infinite;
+}
+
+@keyframes ambientDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(20px, -18px, 0) scale(1.09);
+  }
+}
+
+.animate-ambient-drift {
+  animation: ambientDrift 10s ease-in-out infinite;
+}
+
+@keyframes particleRise {
+  0% {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.75;
+  }
+  75% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(-54px);
+    opacity: 0;
+  }
+}
+
+.animate-particle {
+  animation: particleRise 6s ease-in-out infinite;
+}
+
+/* Door -> White Light -> Project Room reveal animations */
+@keyframes whiteLightIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.25);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.35);
+  }
+}
+
+@keyframes whiteLightOut {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-white-portal-in {
+  animation: whiteLightIn 0.65s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.animate-white-portal-out {
+  animation: whiteLightOut 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes roomEnter {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-room-enter {
+  animation: roomEnter 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Scroll reveal utility */
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0e0d0c;
+}
+::-webkit-scrollbar-thumb {
+  background: #2c2824;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #e87a24;
+}
