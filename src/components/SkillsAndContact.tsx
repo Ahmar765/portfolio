@@ -258,10 +258,21 @@ interface ContactModalProps {
 
 export function ContactModal({ open, onClose }: ContactModalProps) {
   const [copied, setCopied] = useState(false);
+  const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
+  const [honeypot, setHoneypot] = useState('');
+
+  useEffect(() => {
+    if (!open) {
+      setSending(false);
+      setSent(false);
+      setErrorMsg(null);
+    }
+  }, [open]);
 
   if (!open) return null;
 
@@ -275,16 +286,100 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
     }
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const mailtoFallbackHref = `mailto:${portfolioData.email}?subject=${encodeURIComponent(
+    `Portfolio Inquiry from ${name.trim() || 'Visitor'}`
+  )}&body=${encodeURIComponent(
+    `Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`
+  )}`;
+
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    setSent(true);
-    window.setTimeout(() => {
-      setSent(false);
+    if (sending) return;
+
+    if (honeypot) {
+      setSent(true);
+      return;
+    }
+
+    const accessKey = portfolioData.web3formsAccessKey.trim();
+    const customEndpoint = portfolioData.contactFormEndpoint.trim();
+
+    if (!accessKey && !customEndpoint) {
+      window.location.href = mailtoFallbackHref;
+      setSent(true);
       setName('');
       setEmail('');
       setMessage('');
-      onClose();
-    }, 1500);
+      window.setTimeout(() => {
+        setSent(false);
+        onClose();
+      }, 2200);
+      return;
+    }
+
+    setSending(true);
+    setErrorMsg(null);
+
+    try {
+      const targetUrl = accessKey ? 'https://api.web3forms.com/submit' : customEndpoint;
+      const payload = accessKey
+        ? {
+            access_key: accessKey,
+            name: name.trim(),
+            email: email.trim(),
+            message: message.trim(),
+            subject: `Portfolio Inquiry from ${name.trim()}`,
+            from_name: name.trim(),
+            replyto: email.trim(),
+            botcheck: false,
+          }
+        : {
+            name: name.trim(),
+            email: email.trim(),
+            message: message.trim(),
+            _subject: `Portfolio Inquiry from ${name.trim()}`,
+            _replyto: email.trim(),
+          };
+
+      const response = await fetch(targetUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(payload),
+      });
+
+      const data = (await response.json().catch(() => null)) as {
+        success?: boolean | string;
+        message?: string;
+      } | null;
+
+      const isSuccess =
+        response.ok &&
+        (data?.success === true || data?.success === 'true' || data?.success === undefined);
+
+      if (!isSuccess) {
+        throw new Error(
+          data?.message || 'Could not send message right now. Please try again.'
+        );
+      }
+
+      setSent(true);
+      setName('');
+      setEmail('');
+      setMessage('');
+      window.setTimeout(() => {
+        setSent(false);
+        onClose();
+      }, 2200);
+    } catch {
+      setErrorMsg(
+        'Could not reach the mail service right now. Use your email app below to send directly.'
+      );
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -334,22 +429,33 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
         {sent ? (
           <div className="my-8 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-5 text-center">
             <Check className="mx-auto h-7 w-7 text-emerald-400" />
-            <div className="mt-2 text-sm font-semibold text-[#f5f0eb]">Message prepared!</div>
+            <div className="mt-2 text-sm font-semibold text-[#f5f0eb]">Message sent!</div>
             <p className="mt-1 text-xs text-[#9a938b]">
-              Hook this form up to Resend, Formspree, or your API route in ContactModal.
+              Thanks for reaching out — your message has been forwarded to {portfolioData.email}.
             </p>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="mt-5 space-y-3.5">
+            <input
+              type="text"
+              name="_honey"
+              tabIndex={-1}
+              autoComplete="off"
+              value={honeypot}
+              onChange={(e) => setHoneypot(e.target.value)}
+              className="hidden"
+              aria-hidden="true"
+            />
             <div>
               <label className="mb-1 block text-xs font-medium text-[#9a938b]">Name</label>
               <input
                 type="text"
                 required
+                disabled={sending}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Alex Morgan"
-                className="w-full rounded-xl border border-white/10 bg-[#11100f] px-3.5 py-2.5 text-sm text-[#f5f0eb] placeholder:text-[#57534e] focus:border-[#e87a24] focus:outline-none"
+                className="w-full rounded-xl border border-white/10 bg-[#11100f] px-3.5 py-2.5 text-sm text-[#f5f0eb] placeholder:text-[#57534e] focus:border-[#e87a24] focus:outline-none disabled:opacity-60"
               />
             </div>
             <div>
@@ -357,10 +463,11 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
               <input
                 type="email"
                 required
+                disabled={sending}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="alex@company.com"
-                className="w-full rounded-xl border border-white/10 bg-[#11100f] px-3.5 py-2.5 text-sm text-[#f5f0eb] placeholder:text-[#57534e] focus:border-[#e87a24] focus:outline-none"
+                className="w-full rounded-xl border border-white/10 bg-[#11100f] px-3.5 py-2.5 text-sm text-[#f5f0eb] placeholder:text-[#57534e] focus:border-[#e87a24] focus:outline-none disabled:opacity-60"
               />
             </div>
             <div>
@@ -370,19 +477,33 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
               <textarea
                 rows={3}
                 required
+                disabled={sending}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Tell me about what you're building..."
-                className="w-full resize-none rounded-xl border border-white/10 bg-[#11100f] px-3.5 py-2.5 text-sm text-[#f5f0eb] placeholder:text-[#57534e] focus:border-[#e87a24] focus:outline-none"
+                className="w-full resize-none rounded-xl border border-white/10 bg-[#11100f] px-3.5 py-2.5 text-sm text-[#f5f0eb] placeholder:text-[#57534e] focus:border-[#e87a24] focus:outline-none disabled:opacity-60"
               />
             </div>
 
+            {errorMsg && (
+              <div className="rounded-xl border border-red-500/30 bg-red-500/10 px-3.5 py-2.5 text-xs text-red-200">
+                <p>{errorMsg}</p>
+                <a
+                  href={mailtoFallbackHref}
+                  className="mt-1.5 inline-block font-medium text-[#fbbf24] underline hover:text-white"
+                >
+                  Send via your email app instead →
+                </a>
+              </div>
+            )}
+
             <button
               type="submit"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#e87a24] py-2.5 text-sm font-semibold text-[#11100f] transition-colors hover:bg-[#f59e0b] cursor-pointer"
+              disabled={sending}
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#e87a24] py-2.5 text-sm font-semibold text-[#11100f] transition-colors hover:bg-[#f59e0b] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
             >
               <Send className="h-3.5 w-3.5" />
-              <span>Send message</span>
+              <span>{sending ? 'Sending...' : 'Send message'}</span>
             </button>
           </form>
         )}

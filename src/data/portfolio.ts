@@ -91,6 +91,10 @@ export interface PortfolioConfig {
   /** Optional path or URL to a high-contrast portrait photo (e.g. '/portrait.jpg'). Leave empty to use the studio silhouette artwork. */
   portraitUrl: string;
   email: string;
+  /** Free access key from https://web3forms.com for direct email delivery. */
+  web3formsAccessKey: string;
+  /** Optional custom form endpoint (e.g. Formspree https://formspree.io/f/xxxx). */
+  contactFormEndpoint: string;
   phone: string;
   availabilityLabel: string;
   contactHeadlineTop: string;
@@ -129,6 +133,8 @@ export const portfolioData: PortfolioConfig = {
   ],
   portraitUrl: '/portrait.jpg',
   email: 'ahmersohail4567@gmail.com',
+  web3formsAccessKey: '7333bd0c-9f2a-4233-a36f-aba166ff910f',
+  contactFormEndpoint: '',
   phone: '0334-4493383',
   availabilityLabel: 'FULL STACK DEVELOPER · OPEN TO OPPORTUNITIES',
   contactHeadlineTop: 'Have a project in mind?',
