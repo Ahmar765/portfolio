@@ -125,6 +125,8 @@ export function Navbar({
           <a
             href={portfolioData.cvUrl}
             download={portfolioData.cvFileName}
+            data-venom
+            data-venom-radius="140"
             aria-label="Download CV"
             className="group inline-flex items-center gap-1.5 rounded-full border border-[#e87a24]/50 bg-[#e87a24]/15 px-3 py-1.5 text-[11px] font-semibold text-[#f5f0eb] transition-all hover:border-[#e87a24] hover:bg-[#e87a24] hover:text-[#11100f]"
           >

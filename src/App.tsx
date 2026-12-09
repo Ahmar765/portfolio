@@ -5,6 +5,7 @@ import { DoorsSection } from './components/DoorsSection';
 import { ProjectRoom } from './components/ProjectRoom';
 import { SolarJourney } from './components/SolarJourney';
 import { ContactModal, SkillsAndContact } from './components/SkillsAndContact';
+import { VenomMagneticLayer } from './components/VenomMagneticLayer';
 import { portfolioData } from './data/portfolio';
 
 export function App() {
@@ -102,6 +103,8 @@ export function App() {
       )}
 
       <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
+
+      <VenomMagneticLayer />
     </div>
   );
 }
