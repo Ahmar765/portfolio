@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Download, Menu, X } from 'lucide-react';
 import { portfolioData } from '../data/portfolio';
 
 interface NavbarProps {
@@ -121,6 +121,17 @@ export function Navbar({
           <span className="hidden lg:inline font-mono-code text-[11px] text-[#78716c]">
             {portfolioData.locationYear}
           </span>
+
+          <a
+            href={portfolioData.cvUrl}
+            download={portfolioData.cvFileName}
+            aria-label="Download CV"
+            className="group inline-flex items-center gap-1.5 rounded-full border border-[#e87a24]/50 bg-[#e87a24]/15 px-3 py-1.5 text-[11px] font-semibold text-[#f5f0eb] transition-all hover:border-[#e87a24] hover:bg-[#e87a24] hover:text-[#11100f]"
+          >
+            <Download className="h-3.5 w-3.5 text-[#e87a24] transition-colors group-hover:text-[#11100f]" />
+            <span className="hidden sm:inline">Download CV</span>
+            <span className="sm:hidden">CV</span>
+          </a>
 
           {/* Mobile Hamburger Button */}
           <button

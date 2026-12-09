@@ -96,6 +96,8 @@ export interface PortfolioConfig {
   craftPillars: CraftPillar[];
   /** Optional path or URL to a high-contrast portrait photo (e.g. '/portrait.jpg'). Leave empty to use the studio silhouette artwork. */
   portraitUrl: string;
+  cvUrl: string;
+  cvFileName: string;
   email: string;
   /** Free access key from https://web3forms.com for direct email delivery. */
   web3formsAccessKey: string;
@@ -138,6 +140,8 @@ export const portfolioData: PortfolioConfig = {
     { label: 'AI & Automation', detail: 'Gemini, Genkit & TensorFlow' },
   ],
   portraitUrl: '/portrait.jpg',
+  cvUrl: '/M-Ahmar-CV.pdf',
+  cvFileName: 'M_Ahmar_CV.pdf',
   email: 'ahmersohail4567@gmail.com',
   web3formsAccessKey: '7333bd0c-9f2a-4233-a36f-aba166ff910f',
   contactFormEndpoint: '',
