@@ -251,6 +251,120 @@ function MockupWidgetPreview({ type }: { type: MockupPreviewType }) {
           </div>
         </div>
       );
+    case 'hair-co':
+      return (
+        <div className="rounded-xl border border-amber-400/20 bg-[#181410] p-3.5 space-y-2.5">
+          <div className="flex items-center justify-between font-mono-code text-[10px] text-amber-300">
+            <span className="inline-flex items-center gap-1.5">
+              <CalendarCheck className="h-3.5 w-3.5" />
+              <span>Hair &amp; Co BKLYN</span>
+            </span>
+            <span className="text-emerald-400">Next.js + Drizzle</span>
+          </div>
+          <div className="grid grid-cols-2 gap-2 text-[10px]">
+            <div className="rounded-lg bg-white/[0.05] p-2 text-white/85">Book &amp; Stylists</div>
+            <div className="rounded-lg bg-white/[0.05] p-2 text-white/85">Location Pricing</div>
+          </div>
+        </div>
+      );
+    case 'niche-finder':
+      return (
+        <div className="rounded-xl border border-sky-400/20 bg-[#101622] p-3.5 space-y-2.5">
+          <div className="flex items-center justify-between font-mono-code text-[10px] text-sky-300">
+            <span className="inline-flex items-center gap-1.5">
+              <Search className="h-3.5 w-3.5" />
+              <span>Venture OS</span>
+            </span>
+            <span className="text-amber-300">Gemini + OpenAI</span>
+          </div>
+          <div className="space-y-1.5 text-[11px] text-white/85">
+            <div className="rounded bg-white/[0.06] px-2.5 py-1.5">
+              Scoring Engine &amp; Venture Ledger
+            </div>
+            <div className="rounded bg-white/[0.06] px-2.5 py-1.5">
+              Stripe · Firebase · PPTX Export
+            </div>
+          </div>
+        </div>
+      );
+    case 'chroma-wear':
+      return (
+        <div className="rounded-xl border border-pink-400/20 bg-[#19111a] p-3.5 space-y-2.5">
+          <div className="flex items-center justify-between font-mono-code text-[10px] text-pink-300">
+            <span className="inline-flex items-center gap-1.5">
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>Aura Style</span>
+            </span>
+            <span className="text-emerald-400">Supabase</span>
+          </div>
+          <div className="space-y-1.5 text-[11px] text-white/85">
+            <div className="rounded bg-white/[0.06] px-2.5 py-1.5">
+              Virtual Try-On Avatar Preview
+            </div>
+            <div className="rounded bg-white/[0.06] px-2.5 py-1.5">Wishlist &amp; Live Cart</div>
+          </div>
+        </div>
+      );
+    case 'pulse-fit':
+      return (
+        <div className="rounded-xl border border-rose-400/20 bg-[#1a1214] p-3.5 space-y-2.5">
+          <div className="flex items-center justify-between font-mono-code text-[10px] text-rose-300">
+            <span className="inline-flex items-center gap-1.5">
+              <BarChart3 className="h-3.5 w-3.5" />
+              <span>PulseFit</span>
+            </span>
+            <span>Motion + Anime.js</span>
+          </div>
+          <div className="space-y-1.5 text-[11px] text-white/85">
+            <div className="rounded bg-white/[0.06] px-2.5 py-1.5">
+              Scroll-Driven Workout Story
+            </div>
+            <div className="rounded bg-white/[0.06] px-2.5 py-1.5">
+              Recharts Progress Analytics
+            </div>
+          </div>
+        </div>
+      );
+    case 'nseyax':
+      return (
+        <div className="rounded-xl border border-emerald-400/20 bg-[#101916] p-3.5 space-y-2.5">
+          <div className="flex items-center justify-between font-mono-code text-[10px] text-emerald-300">
+            <span className="inline-flex items-center gap-1.5">
+              <Globe className="h-3.5 w-3.5" />
+              <span>Nseya X-Execute</span>
+            </span>
+            <span>next-intl · Genkit</span>
+          </div>
+          <div className="space-y-1.5 text-[11px] text-white/85">
+            <div className="rounded bg-white/[0.06] px-2.5 py-1.5">
+              Mentor &amp; Mentee Dashboards
+            </div>
+            <div className="rounded bg-white/[0.06] px-2.5 py-1.5">
+              AI Transparency &amp; Admin
+            </div>
+          </div>
+        </div>
+      );
+    case 'bd-challenge':
+      return (
+        <div className="rounded-xl border border-violet-400/20 bg-[#141320] p-3.5 space-y-2.5">
+          <div className="flex items-center justify-between font-mono-code text-[10px] text-violet-300">
+            <span className="inline-flex items-center gap-1.5">
+              <CheckCircle2 className="h-3.5 w-3.5" />
+              <span>27 Days BD</span>
+            </span>
+            <span className="text-emerald-400">Express + Gemini</span>
+          </div>
+          <div className="space-y-1.5 text-[11px] text-white/85">
+            <div className="rounded bg-white/[0.06] px-2.5 py-1.5">
+              Phase-Filtered Curriculum
+            </div>
+            <div className="rounded bg-white/[0.06] px-2.5 py-1.5">
+              Interactive Daily Roadmap
+            </div>
+          </div>
+        </div>
+      );
   }
 }
 

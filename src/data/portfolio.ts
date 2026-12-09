@@ -8,6 +8,12 @@ export type MockupPreviewType =
   | 'cadence-crm'
   | 'derma-clinic'
   | 'aibitspace'
+  | 'hair-co'
+  | 'niche-finder'
+  | 'chroma-wear'
+  | 'pulse-fit'
+  | 'nseyax'
+  | 'bd-challenge'
   | 'job-finder'
   | 'billing-system'
   | 'opportunity-radar';
@@ -143,7 +149,7 @@ export const portfolioData: PortfolioConfig = {
     'BS Software Engineering graduate (Gift University, 2021–2025) and former Full-Stack Developer at NexlTech. Ready to build fast, scalable mobile, web, automation, and AI-powered products.',
   socials: [
     { label: 'GitHub', href: 'https://github.com/Ahmar765' },
-    { label: 'LinkedIn', href: 'https://linkedin.com' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/m-ahmarr' },
     { label: 'Email', href: 'mailto:ahmersohail4567@gmail.com' },
   ],
   doors: [
@@ -357,9 +363,9 @@ export const portfolioData: PortfolioConfig = {
       doorTrimColor: '#143524',
       glowColor: '#4ade80',
       tagline:
-        'Cloud Sales CRMs, Next.js healthcare portals, and cinematic React agency websites engineered for production.',
+        'Live Vercel & Firebase web platforms — from Cloud Sales CRMs and AI Venture OSes to salon booking, virtual try-on, and agency sites.',
       summary:
-        'Featuring Cadence BD Reporting & Sales CRM (live on Firebase Hosting), DermaCare, and AibitSpace Marketing.',
+        'Featuring Cadence CRM, Hair & Co BKLYN, Niche Finder OS, Aura Style Virtual Try-On, PulseFit, Nseya X-Execute, 27 Days BD Challenge, DermaCare, and AibitSpace.',
       role: 'Full-Stack Web Developer',
       year: '2025 – 2026',
       deliverables: [
@@ -443,6 +449,146 @@ export const portfolioData: PortfolioConfig = {
             subline: 'Built with React motion choreography and a PHP backend endpoint.',
             ctaText: 'Explore Agency Site',
             previewType: 'aibitspace',
+          },
+        },
+        {
+          id: 'hair-co-bklyn',
+          title: 'Hair & Co BKLYN — Salon Booking Platform',
+          subtitle: 'Next.js, TypeScript, Drizzle ORM, shadcn/ui & Tailwind CSS',
+          description:
+            'Editorial salon redesign and owned appointment booking platform built around location-specific pricing, stylist portfolios, service discovery, and live booking management.',
+          highlights: [
+            'Built multi-page Next.js architecture covering /book, /appointments, /stylists, /services, /locations, /gallery, and /manage',
+            'Backed scheduling, services, and location pricing with Drizzle ORM and Zod-validated booking forms',
+            'Designed editorial UI with shadcn/ui, Radix primitives, and responsive portfolio galleries',
+          ],
+          tags: ['Next.js', 'TypeScript', 'Drizzle ORM', 'Tailwind CSS', 'shadcn/ui', 'Vercel'],
+          liveUrl: 'https://hair-co-mvp.vercel.app',
+          liveLabel: 'Visit live app',
+          mockupTheme: {
+            gradient: 'from-[#451a03] via-[#78350f] to-[#11100f]',
+            accent: '#fbbf24',
+            badge: 'LIVE SALON BOOKING MVP',
+            headline: 'Editorial salon experience & owned appointment workflow.',
+            subline: 'Location pricing, stylist profiles, portfolio gallery & live booking on Vercel.',
+            ctaText: 'Open Live Site',
+            previewType: 'hair-co',
+          },
+        },
+        {
+          id: 'niche-finder-os',
+          title: 'Niche Finder — Venture Creation OS',
+          subtitle: 'Next.js, TypeScript, Gemini, OpenAI, Stripe & Firebase',
+          description:
+            'AI-powered venture infrastructure operating system that discovers, scores, validates, and packages business opportunities with an immutable Venture Ledger and automated pitch exports.',
+          highlights: [
+            'Combined OpenAI and Google Gemini (@google/genai) with a custom scoring engine (@nichefinder/scoring-engine) for venture validation',
+            'Built end-to-end workspaces including /dashboard, /admin, /admin/seo, /gov, /growth-partner, and /blog with Firebase Auth & Stripe',
+            'Added automated PowerPoint deck generation (pptxgenjs) and interactive Recharts financial/opportunity forecasting',
+          ],
+          tags: ['Next.js', 'TypeScript', 'Gemini', 'OpenAI', 'Stripe', 'Firebase', 'Private Repo'],
+          mockupTheme: {
+            gradient: 'from-[#172554] via-[#1e3a8a] to-[#0f172a]',
+            accent: '#38bdf8',
+            badge: 'AI VENTURE OS · PRIVATE',
+            headline: 'Discover, score, validate & package fundable ventures.',
+            subline: 'Multi-agent scoring engine, Venture Ledger, Stripe billing & PPTX deck exports.',
+            ctaText: 'Private Platform',
+            previewType: 'niche-finder',
+          },
+        },
+        {
+          id: 'chroma-wear-aura',
+          title: 'Aura Style (Chroma Wear) — Virtual Try-On',
+          subtitle: 'React, TypeScript, Vite, Supabase, TanStack Query & Tailwind',
+          description:
+            'Next-generation virtual try-on fashion storefront where shoppers upload a photo or pick an avatar to visualize outfits in real time alongside full wishlist and cart flows.',
+          highlights: [
+            'Built interactive virtual try-on outfit visualization with avatar/photo selection and real-time styling',
+            'Implemented Supabase authentication, persistent Wishlist, Cart, and SignIn routes via React Router and TanStack Query',
+            'Crafted a clean, futuristic fashion UI using Radix UI primitives and Tailwind CSS',
+          ],
+          tags: ['React', 'TypeScript', 'Supabase', 'TanStack Query', 'Tailwind CSS', 'Vercel'],
+          liveUrl: 'https://chroma-wear-nine.vercel.app',
+          liveLabel: 'Visit live app',
+          mockupTheme: {
+            gradient: 'from-[#4a044e] via-[#701a75] to-[#11100f]',
+            accent: '#f472b6',
+            badge: 'LIVE VIRTUAL TRY-ON',
+            headline: 'Real-time outfit visualization & modern fashion commerce.',
+            subline: 'Avatar/photo try-on, Supabase auth, wishlist & cart live on Vercel.',
+            ctaText: 'Open Live Store',
+            previewType: 'chroma-wear',
+          },
+        },
+        {
+          id: 'pulsefit-animate-fit',
+          title: 'PulseFit — Interactive Fitness Platform',
+          subtitle: 'React, TypeScript, Framer Motion, Anime.js & Recharts',
+          description:
+            'Cinematic fitness web application pairing scroll-driven workout storytelling with interactive training trackers and animated progress analytics.',
+          highlights: [
+            'Choreographed scroll-driven story sections and micro-interactions using Framer Motion and Anime.js',
+            'Built WorkoutTracker and Recharts-powered ProgressCharts dashboards for training metrics',
+            'Deployed live on Vercel with responsive Tailwind CSS and Radix UI components',
+          ],
+          tags: ['React', 'TypeScript', 'Framer Motion', 'Anime.js', 'Recharts', 'Vercel'],
+          liveUrl: 'https://animate-fit.vercel.app',
+          liveLabel: 'Visit live app',
+          mockupTheme: {
+            gradient: 'from-[#7f1d1d] via-[#991b1b] to-[#11100f]',
+            accent: '#f87171',
+            badge: 'LIVE FITNESS WEB APP',
+            headline: 'Scroll-driven training stories & animated progress charts.',
+            subline: 'Workout tracker + Framer Motion & Anime.js choreography live on Vercel.',
+            ctaText: 'Open Live App',
+            previewType: 'pulse-fit',
+          },
+        },
+        {
+          id: 'nseyax-platform',
+          title: 'Nseya X-Execute — Mentorship & AI Portal',
+          subtitle: 'Next.js, TypeScript, Genkit, Gemini, Firebase & next-intl',
+          description:
+            'Multilingual mentorship and execution platform featuring localized routing, mentor-mentee workspaces, project submission pipelines, AI transparency, and admin user management.',
+          highlights: [
+            'Implemented localized [locale] App Router workflows with next-intl across dashboard, mentor/mentees, admin, and news portals',
+            'Integrated Genkit + Google Gemini AI flows alongside Firebase and Firebase Admin SDK',
+            'Built dedicated mentor review tools, mentee progress views, and AI transparency documentation',
+          ],
+          tags: ['Next.js', 'TypeScript', 'Genkit', 'Firebase', 'next-intl', 'Private Repo'],
+          mockupTheme: {
+            gradient: 'from-[#064e3b] via-[#115e59] to-[#0f172a]',
+            accent: '#34d399',
+            badge: 'MULTILINGUAL AI PORTAL · PRIVATE',
+            headline: 'Localized mentor-mentee execution with Genkit & Firebase.',
+            subline: 'Full [locale] dashboards, submission flows, admin controls & AI transparency.',
+            ctaText: 'Private Platform',
+            previewType: 'nseyax',
+          },
+        },
+        {
+          id: 'bd-27-days-challenge',
+          title: '27 Days Business Development Challenge',
+          subtitle: 'React, TypeScript, Vite, Express & Gemini AI',
+          description:
+            'Interactive 27-day business development curriculum and phase-filtered roadmap web app built around Learn, Practice, Connect, and Grow milestones.',
+          highlights: [
+            'Built phase-filtered CurriculumSection and interactive RoadmapSection alongside Approach, Audience, and Opportunities modules',
+            'Backed with an Express server and @google/genai integration with smooth Motion transitions',
+            'Deployed live on Vercel for structured daily BD skill progression',
+          ],
+          tags: ['React', 'TypeScript', 'Vite', 'Express', 'Gemini AI', 'Vercel'],
+          liveUrl: 'https://27-days-challenge-tau.vercel.app',
+          liveLabel: 'Visit live app',
+          mockupTheme: {
+            gradient: 'from-[#1e1b4b] via-[#312e81] to-[#11100f]',
+            accent: '#a78bfa',
+            badge: 'LIVE LEARNING ROADMAP',
+            headline: '27-day business development curriculum & interactive roadmap.',
+            subline: 'Phase-filtered learning tracks & Motion UI live on Vercel.',
+            ctaText: 'Open Live App',
+            previewType: 'bd-challenge',
           },
         },
       ],
